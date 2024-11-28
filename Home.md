@@ -1,12 +1,52 @@
-## Class SequantTools
+## SequantAPI
 
+API for getting embeddings based on Sequant autoencoder.
 
-## Class method **generate_rdkit_descriptors**
+Usage example
 
-The method generates descriptors for monomers represented in the dictionary format {monomer_name: smiles} using the **RDKit** library. In current version DFT descriptors for amino acids aslo added.
+Bash
+```
+curl -X 'POST' \
+  'https://ai-chemistry.itmo.ru/api/encode_sequence?sequences=ATGC&polymer_type=protein&encoding_strategy=protein&skip_unprocessable=true' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d ''
+```
+
+Python
+```
+import requests
+import json
+import pandas as pd
+
+headers = {
+    'accept': 'application/json',
+    'Content-Type': 'application/json',
+}
+
+sequences = ["CTAG", "ATGC", "AXRT"]
+dna_fin_data = pd.DataFrame()
+params = {
+    'sequences': ', '.join(sequences),
+    'polymer_type': 'protein',
+    'encoding_strategy': 'protein',
+    'skip_unprocessable': 'true',
+}
+
+response = requests.post('https://ai-chemistry.itmo.ru/api/encode_sequence', params=params, headers=headers)
+assert response.status_code == 200
+result = json.loads(response.content)
+print(result)
+```
+
+## Endpoint **encode_sequence**
+
+Returns generated embeddings of sequences with specified parameters.
 <br>
-* Input data:
-  * self - class instance.
+* Parameters:
+  * sequences: string - string consisting of input sequences with a delimiter ", ".
+  * polymer_type: string - sequence type. Possible values: `protein`, `protein_for_aptamer`, `DNA`, `RNA`.
+  * encoding_strategy: string - type of autoencoder for encoding. Possible values: `protein`, `aptamer`. 
 
 * Operating logic:
   
