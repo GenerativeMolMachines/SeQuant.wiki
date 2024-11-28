@@ -1,5 +1,3 @@
-## SequantAPI
-
 API for getting embeddings based on Sequant autoencoder.
 
 ## Endpoint **encode_sequence** (POST)
