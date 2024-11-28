@@ -43,7 +43,6 @@ params = {
 }
 
 response = requests.post('https://ai-chemistry.itmo.ru/api/encode_sequence', params=params, headers=headers)
-assert response.status_code == 200
 result = json.loads(response.content)
 print(result)
 ```
@@ -85,8 +84,10 @@ response = requests.post('https://ai-chemistry.itmo.ru/api/kernel_info/protein',
 result = json.loads(response.content)
 print(result)
 ```
-
-
+Example output
+```
+{'max_sequence_length': 96, 'num_of_descriptors': 46, 'known_monomers': ['K', 'U', 'D', 'H', 'F', 'P', 'O', 'G', 'I', 'Y', 'L', 'C', 'Q', 'W', 'V', 'N', 'T', 'S', 'E', 'R', 'M', 'A'], 'polymer_type': 'protein'}
+```
 
 ## Endpoint **monomers/{polymer_type}**
 
@@ -114,7 +115,10 @@ headers = {
 }
 
 response = requests.get('https://ai-chemistry.itmo.ru/api/monomers/protein', headers=headers)
-assert response.status_code == 200
 result = json.loads(response.content)
 print(result)
+```
+Example output
+```
+['K', 'U', 'D', 'H', 'F', 'P', 'O', 'G', 'I', 'Y', 'L', 'C', 'Q', 'W', 'V', 'N', 'T', 'S', 'E', 'R', 'M', 'A']
 ```
