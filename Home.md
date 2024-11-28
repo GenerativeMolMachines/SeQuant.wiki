@@ -31,7 +31,7 @@ import json
 
 headers = {
     'accept': 'application/json',
-    'Content-Type': 'application/json',
+    'Content-Type': 'application/json'
 }
 
 sequences = ["CTAG", "ATGC", "AXRT"]
@@ -47,8 +47,46 @@ assert response.status_code == 200
 result = json.loads(response.content)
 print(result)
 ```
+Example output
+```
+{"ATGC":[-1.6649129390716553,0.023376762866973877,-1.9403706789016724,-21.140609741210938,-2.1114792823791504,-0.10000187903642654,2.9183051586151123,0.16560769081115723,1.1264548301696777,-1.673630714416504,-13.697333335876465,-0.18877822160720825,0.12331342697143555,-0.07901881635189056,-13.201496124267578,0.07942366600036621,0.0659303292632103,27.347652435302734,-2.7983040809631348,-11.18371868133545,0.29436081647872925,9.14220905303955,5.8303117752075195,-3.4023470878601074,-5.881327152252197,0.30283838510513306,-28.45688819885254,6.094910144805908,-0.21218377351760864,-0.1605391800403595,2.1153833866119385,-0.005969226360321045,5.2698163986206055,-17.36748695373535,0.06887106597423553,0.1689569503068924,3.775139808654785,-22.596939086914062,-5.592698574066162,0.0831654965877533,-0.19025751948356628,-0.2272963970899582,-7.42563009262085,8.159278869628906,-0.6660435795783997,-0.6653663516044617]}
+```
+**WARNING**: The aptamer model (encoding_strategy='aptamer') is currently available, but it is in the early stages of development. Our team strongly discourages its use.
 
-WARNING: The aptamer model (encoding_strategy='aptamer') is currently available, but it is in the early stages of development. Our team strongly discourages its use.
+## Endpoint **kernel_info/{polymer_type}**
+
+Returns the processing parametres of certain polymer_type that were used during Sequant training.
+POST request.
+<br>
+* Possible paths: `protein`, `protein_for_aptamer`, `DNA`, `RNA`.
+
+Usage example
+
+Bash
+```
+curl -X 'POST' \
+  'https://ai-chemistry.itmo.ru/api/kernel_info/protein' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d ''
+```
+
+Python
+```
+import requests
+import json
+
+headers = {
+    'accept': 'application/json',
+    'Content-Type': 'application/json'
+}
+
+response = requests.post('https://ai-chemistry.itmo.ru/api/kernel_info/protein', headers=headers)
+result = json.loads(response.content)
+print(result)
+```
+
+
 
 ## Endpoint **monomers/{polymer_type}**
 
@@ -62,7 +100,7 @@ Usage example
 Bash
 ```
 curl -X 'GET' \
-  'http://77.234.216.102:5899/monomers/protein' \
+  'https://ai-chemistry.itmo.ru/api/monomers/protein' \
   -H 'accept: application/json'
 ```
 
@@ -75,9 +113,8 @@ headers = {
     'accept': 'application/json'
 }
 
-response = requests.get('http://77.234.216.102:5899/monomers/protein', headers=headers)
+response = requests.get('https://ai-chemistry.itmo.ru/api/monomers/protein', headers=headers)
 assert response.status_code == 200
 result = json.loads(response.content)
 print(result)
 ```
-
