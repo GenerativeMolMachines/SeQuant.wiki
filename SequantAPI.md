@@ -58,7 +58,11 @@ Example output
 
 Returns the current set of monomers that were used during Sequant training.
 <br>
-* Possible paths: `protein`, `protein_for_aptamer`, `DNA`, `RNA`.
+* Possible values of polymer_type: `protein`, `protein_for_aptamer`, `DNA`, `RNA`.
+
+* Returns:
+  - json:
+     - list - set of monomers names.
 
 Usage example
 
