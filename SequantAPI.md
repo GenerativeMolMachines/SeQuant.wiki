@@ -8,12 +8,12 @@ Returns latent representations of sequences with specified parameters.
   * sequences: string - string consisting of input sequences with a delimiter ", ".
   * polymer_type: string - sequence type. Possible values: `protein`, `protein_for_aptamer`, `DNA`, `RNA`.
   * encoding_strategy: string - type of autoencoder for encoding. Possible values: `protein`, `aptamer`. 
-  * skip_unprocessable: string  - pseudo boolean, signals ignoring sequences that cannot be processed. If the value is false and there are unprocessable sequencesin the set, will return an error. Possible values: `true`, `false`.
+  * skip_unprocessable: string  - pseudo boolean, signals ignoring sequences that cannot be processed. If the value is false and there are unprocessable sequencesin the set, will return an error and you should to dp+rop them by ourself. Possible values: `true`, `false`.
 
 * Returns:
   * json:
-     - keys: processed sequence
-     - values: encoded vector of latent space whitch consists 46 float values in protein case and 43 in aptamer case.
+     - keys: string - processed sequence
+     - values: list[float] - encoded vector of latent space whitch consists 46 float values in protein case and 43 in aptamer case.
 
 Usage example
 
@@ -58,9 +58,23 @@ Example output
 
 Returns the processing parametres of certain polymer_type that were used during Sequant training.
 <br>
-* Possible paths: `protein`, `protein_for_aptamer`, `DNA`, `RNA`.
+* Possible values of polymer_type: `protein`, `protein_for_aptamer`, `DNA`, `RNA`.
 
-Usage example
+* Returns:
+  * json:
+     - max_sequence_length - maximum length value of sequense that can be processed. While setting skip_unprocessable=true in encode_sequence endpoint, all sequences bigger then this value will be ignored.
+       - keys: string - `max_sequence_length`
+       - values: int - 96 for all models.
+     - num_of_descriptors - encoded vector length.
+       - keys: string - `num_of_descriptors`
+       - values: int - 46 for protein model, 43 for aptamer model.
+     - known_monomers - the current set of monomers that were used during Sequant training matches the value returned from monomers/{polymer_type} endpoin.
+       - keys: string - `known_monomers`
+       - values: list - set of monomers names.
+     - polymer_type - polymer type, matches the value passed to the query.
+       - keys: string - `polymer_type`
+       - values: string - passed value.
+
 
 Bash
 ```
