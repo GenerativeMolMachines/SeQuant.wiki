@@ -1,6 +1,9 @@
 API for getting embeddings based on Sequant autoencoder.
 <br>
-Inquiry address: https://ai-chemistry.itmo.ru/api
+Inquiry address: 
+```
+https://ai-chemistry.itmo.ru/api
+```
 
 ## Endpoint **encode_sequence** (POST)
 
