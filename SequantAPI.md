@@ -54,6 +54,39 @@ Example output
 ```
 **WARNING**: The aptamer model (encoding_strategy='aptamer') is currently available, but it is in the early stages of development. Our team strongly discourages its use.
 
+## Endpoint **monomers/{polymer_type}** (GET)
+
+Returns the current set of monomers that were used during Sequant training.
+<br>
+* Possible paths: `protein`, `protein_for_aptamer`, `DNA`, `RNA`.
+
+Usage example
+
+Bash
+```
+curl -X 'GET' \
+  'https://ai-chemistry.itmo.ru/api/monomers/protein' \
+  -H 'accept: application/json'
+```
+
+Python
+```
+import requests
+import json
+
+headers = {
+    'accept': 'application/json'
+}
+
+response = requests.get('https://ai-chemistry.itmo.ru/api/monomers/protein', headers=headers)
+result = json.loads(response.content)
+print(result)
+```
+Example output
+```
+['K', 'U', 'D', 'H', 'F', 'P', 'O', 'G', 'I', 'Y', 'L', 'C', 'Q', 'W', 'V', 'N', 'T', 'S', 'E', 'R', 'M', 'A']
+```
+
 ## Endpoint **kernel_info/{polymer_type}** (POST)
 
 Returns the processing parametres of certain polymer_type that were used during Sequant training.
@@ -102,37 +135,4 @@ print(result)
 Example output
 ```
 {'max_sequence_length': 96, 'num_of_descriptors': 46, 'known_monomers': ['K', 'U', 'D', 'H', 'F', 'P', 'O', 'G', 'I', 'Y', 'L', 'C', 'Q', 'W', 'V', 'N', 'T', 'S', 'E', 'R', 'M', 'A'], 'polymer_type': 'protein'}
-```
-
-## Endpoint **monomers/{polymer_type}** (GET)
-
-Returns the current set of monomers that were used during Sequant training.
-<br>
-* Possible paths: `protein`, `protein_for_aptamer`, `DNA`, `RNA`.
-
-Usage example
-
-Bash
-```
-curl -X 'GET' \
-  'https://ai-chemistry.itmo.ru/api/monomers/protein' \
-  -H 'accept: application/json'
-```
-
-Python
-```
-import requests
-import json
-
-headers = {
-    'accept': 'application/json'
-}
-
-response = requests.get('https://ai-chemistry.itmo.ru/api/monomers/protein', headers=headers)
-result = json.loads(response.content)
-print(result)
-```
-Example output
-```
-['K', 'U', 'D', 'H', 'F', 'P', 'O', 'G', 'I', 'Y', 'L', 'C', 'Q', 'W', 'V', 'N', 'T', 'S', 'E', 'R', 'M', 'A']
 ```
