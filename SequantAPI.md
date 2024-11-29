@@ -11,9 +11,9 @@ Returns latent representations of sequences with specified parameters.
   * skip_unprocessable: string  - pseudo boolean, signals ignoring sequences that cannot be processed. If the value is false and there are unprocessable sequencesin the set, will return an error and you should to dp+rop them by ourself. Possible values: `true`, `false`.
 
 * Returns:
-  * json:
-     - keys: string - processed sequence
-     - values: list[float] - encoded vector of latent space whitch consists 46 float values in protein case and 43 in aptamer case.
+  - json:
+     * keys: string - processed sequence
+     * values: list[float] - encoded vector of latent space whitch consists 46 float values in protein case and 43 in aptamer case.
 
 Usage example
 
@@ -61,9 +61,9 @@ Returns the processing parametres of certain polymer_type that were used during 
 * Possible values of polymer_type: `protein`, `protein_for_aptamer`, `DNA`, `RNA`.
 
 * Returns:
-  * json:
-     - max_sequence_length - maximum length value of sequense that can be processed. While setting skip_unprocessable=true in encode_sequence endpoint, all sequences bigger then this value will be ignored.
-       - keys: string - `max_sequence_length`
+  - json:
+     * max_sequence_length - maximum length value of sequense that can be processed. While setting skip_unprocessable=true in encode_sequence endpoint, all sequences bigger then this value will be ignored.
+       * keys: string - `max_sequence_length`
        - values: int - 96 for all models.
      - num_of_descriptors - encoded vector length.
        - keys: string - `num_of_descriptors`
