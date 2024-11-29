@@ -10,6 +10,11 @@ Returns latent representations of sequences with specified parameters.
   * encoding_strategy: string - type of autoencoder for encoding. Possible values: `protein`, `aptamer`. 
   * skip_unprocessable: string  - pseudo boolean, signals ignoring sequences that cannot be processed. If the value is false and there are unprocessable sequencesin the set, will return an error. Possible values: `true`, `false`.
 
+* Returns:
+  * json:
+     - keys: processed sequence
+     - values: encoded vector of latent space whitch consists 46 float values in protein case and 43 in aptamer case.
+
 Usage example
 
 Bash
