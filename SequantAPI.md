@@ -62,8 +62,8 @@ Returns the processing parametres of certain polymer_type that were used during 
 
 * Returns:
   - json:
-     * max_sequence_length - maximum length value of sequense that can be processed. While setting skip_unprocessable=true in encode_sequence endpoint, all sequences bigger then this value will be ignored.
-       * keys: string - `max_sequence_length`
+     - max_sequence_length - maximum length value of sequense that can be processed. While setting skip_unprocessable=true in encode_sequence endpoint, all sequences bigger then this value will be ignored.
+       ->  keys: string - `max_sequence_length`
        - values: int - 96 for all models.
      - num_of_descriptors - encoded vector length.
        - keys: string - `num_of_descriptors`
