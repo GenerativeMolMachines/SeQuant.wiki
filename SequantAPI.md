@@ -72,7 +72,7 @@ Returns the processing parametres of certain polymer_type that were used during 
        - keys: string - `known_monomers`
        - values: list - set of monomers names.
      - polymer_type - polymer type, matches the value passed to the query.
-       - keys: string - `polymer_type`
+       -- keys: string - `polymer_type`
        - values: string - passed value.
 
 
